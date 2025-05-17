@@ -10,6 +10,9 @@
     "src/main.ts"
   ],
   "include": [
-    "src/**/*.d.ts"
+    "src/**/*.d.ts",
+     "src/**/*.ts",
+  "src/html2pdf.d.ts"
+  
   ]
 }

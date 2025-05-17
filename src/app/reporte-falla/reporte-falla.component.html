@@ -1,0 +1,37 @@
+<div class="formulario-container">
+  <h2>Reporte de Falla de Servicio</h2>
+
+  <form (ngSubmit)="generarTicket()" *ngIf="!ticketGenerado">
+    <label>
+      Nombre del reportante:
+      <input type="text" [(ngModel)]="ticket.nombre" name="nombre" required />
+    </label>
+
+    <label>
+      Servicio afectado:
+      <input type="text" [(ngModel)]="ticket.servicio" name="servicio" required />
+    </label>
+
+    <label>
+      Descripción de la falla:
+      <textarea [(ngModel)]="ticket.descripcion" name="descripcion" rows="4" required></textarea>
+    </label>
+
+    <button type="submit">Generar Ticket</button>
+  </form>
+
+  <div *ngIf="ticketGenerado" id="ticket-pdf" class="ticket">
+    <h3>Ticket de Reporte</h3>
+    <p><strong>N°:</strong> {{ ticket.numero }}</p>
+    <p><strong>Nombre:</strong> {{ ticket.nombre }}</p>
+    <p><strong>Servicio:</strong> {{ ticket.servicio }}</p>
+    <p><strong>Descripción:</strong> {{ ticket.descripcion }}</p>
+    <p><strong>Fecha:</strong> {{ ticket.fecha }}</p>
+  </div>
+
+  <div *ngIf="ticketGenerado">
+    <button (click)="descargarPDF()">Descargar Ticket PDF</button>
+    <button (click)="ticketGenerado = false">Reportar otra falla</button>
+  </div>
+</div>
+
