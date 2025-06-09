@@ -7,6 +7,7 @@ import { HomeComponent } from './home/home.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { ListComponent } from './support/list/list.component';
 import { LoginComponent } from './login/login.component';
+import { ServiciosComponent } from './servicios/servicios.component';
 
 export const routes: Routes = [
   {
@@ -42,6 +43,10 @@ export const routes: Routes = [
   },{
     path:'login',
     component:LoginComponent
+  },
+  {
+    path:'servicio',
+    component: ServiciosComponent
   },
   // Redirección por defecto a Home
   { path: '', redirectTo: '/Home', pathMatch: 'full' },

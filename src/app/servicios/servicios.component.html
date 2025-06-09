@@ -1,0 +1,19 @@
+<h1>lista de servicos</h1>
+<table >
+  <thead>
+    <tr>
+      <th>Nombre</th>
+      <!-- Agrega más columnas si tu objeto tiene más propiedades -->
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let item of listaDtoService">
+      <td>{{ item.name }}</td>
+    </tr>
+    <select [(ngModel)]="servicioSeleccionado">
+  <option *ngFor="let item of listaDtoService" [value]="item.idService">
+    {{ item.name }}
+  </option>
+</select>
+  </tbody>
+</table>
