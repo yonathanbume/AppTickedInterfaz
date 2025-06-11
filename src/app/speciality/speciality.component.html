@@ -1,0 +1,15 @@
+<table >
+  <thead>
+    <tr>
+      <th>Specilidades</th>
+      <!-- Agrega más columnas si tu objeto tiene más propiedades -->
+    </tr>
+  </thead>
+  <tbody>
+    <select [(ngModel)]="specialitySeleccionado">
+  <option *ngFor="let item of listDtoSpeciality" [value]="">
+    {{ item.name }}
+  </option>
+</select>
+  </tbody>
+</table>

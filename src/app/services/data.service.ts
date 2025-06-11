@@ -9,14 +9,14 @@ import { TSpeciality } from '../models/tspeciality.model';
 })
 export class DataService {
   //declaramos  un atributo
-private apiUrl = 'https://localhost:7249/Service'; // cambia por tu URL real
+private apiUrl = 'https://localhost:7249/'; // cambia por tu URL real
  //declaramos un contructor  en cual inyectamos una objeto de HttpClient
   constructor(private http: HttpClient) {}
 
   getServices(): Observable<TService[]> {
-    return this.http.get<any>(`${this.apiUrl}/GetAll`).pipe(map(response=>response.listDtoService));
+    return this.http.get<any>(`${this.apiUrl}Service/GetAll`).pipe(map(response=>response.listDtoService));
   }
   getSpecialities(): Observable<TSpeciality[]> {
-    return this.http.get<any>(`${this.apiUrl}/tspeciality`).pipe(map(response=>response.listDtoSpeciality));
+    return this.http.get<any>(`${this.apiUrl}Speciality/GetAll`).pipe(map(response=>response.listDtoSpeciality));
   }
 }

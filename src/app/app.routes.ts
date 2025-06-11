@@ -8,6 +8,7 @@ import { DashboardComponent } from './dashboard/dashboard.component';
 import { ListComponent } from './support/list/list.component';
 import { LoginComponent } from './login/login.component';
 import { ServiciosComponent } from './servicios/servicios.component';
+import { SpecialityComponent } from './speciality/speciality.component';
 
 export const routes: Routes = [
   {
@@ -40,13 +41,18 @@ export const routes: Routes = [
         loadChildren:()=>import('./billing/billing.module').then(m=>m.BillingModule)
       }
     ]
-  },{
+  },
+  {
     path:'login',
     component:LoginComponent
   },
   {
     path:'servicio',
     component: ServiciosComponent
+  },
+  {
+    path:'spam',
+    component: SpecialityComponent
   },
   // Redirección por defecto a Home
   { path: '', redirectTo: '/Home', pathMatch: 'full' },
