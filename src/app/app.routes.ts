@@ -9,6 +9,7 @@ import { ListComponent } from './support/list/list.component';
 import { LoginComponent } from './login/login.component';
 import { ServiciosComponent } from './servicios/servicios.component';
 import { SpecialityComponent } from './speciality/speciality.component';
+import { LoginModalComponent } from './login-modal/login-modal.component';
 
 export const routes: Routes = [
   {
@@ -44,7 +45,7 @@ export const routes: Routes = [
   },
   {
     path:'login',
-    component:LoginComponent
+    component:LoginModalComponent
   },
   {
     path:'servicio',
