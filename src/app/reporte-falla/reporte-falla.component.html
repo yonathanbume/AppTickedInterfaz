@@ -9,9 +9,12 @@
 
     <label>
       Servicio afectado:
-      <input type="text" [(ngModel)]="ticket.servicio" name="servicio" required />
+        <select [(ngModel)]="servicioSeleccionado">
+        <option *ngFor="let item of listaDtoService" [value]="item.idService">
+          {{ item.name }}
+        </option>
+    </select>
     </label>
-
     <label>
       Descripción de la falla:
       <textarea [(ngModel)]="ticket.descripcion" name="descripcion" rows="4" required></textarea>
