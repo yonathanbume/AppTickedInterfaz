@@ -76,4 +76,39 @@
     display: block;
   }
   
+/* header.component.css */
+.header-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+}
+
+input[type="text"] {
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.btn-search {
+  background-color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-acceder {
+  background-color: transparent;
+  color: white;
+  border: 1px solid white;
+  padding: 6px 12px;
+  border-radius: 4px;
+}
+
+.btn-registrarme {
+  background-color: #ffa500; /* Naranja */
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+}
 

@@ -1,0 +1,8 @@
+<h2 class="title">Ingresa tus Datos para tu Registro</h2>
+<form class="register-form" (ngSubmit)="onRegister()">
+  <input type="text" [(ngModel)]="user.firstName" name="firstName" placeholder="Nombre" required>
+  <input type="text" [(ngModel)]="user.surName" name="surName" placeholder="Apellido" required>
+  <input type="email" [(ngModel)]="user.email" name="email" placeholder="Correo" required>
+  <input type="password" [(ngModel)]="user.password" name="password" placeholder="Contraseña" required>
+  <button type="submit">Registrarse</button>
+</form>

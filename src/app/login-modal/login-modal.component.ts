@@ -8,15 +8,7 @@ import { LoginComponent } from '../login/login.component';
   styleUrl: './login-modal.component.css'
 })
 export class LoginModalComponent  implements OnInit{
- constructor ( private ngmodal:MatDialog){}
-
  ngOnInit(): void {
    
- }
- openLoginModal(){
-  this.ngmodal.open(LoginComponent,{
-    width:'400px',
-    height:'400px'
-  });
  }
 }

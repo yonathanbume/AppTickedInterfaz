@@ -1,13 +1,21 @@
 <!-- Línea verde superior -->
 <div class="top-bar">
     <div class="left-section">
-      <span class="logo-text">A2 Hosting</span>
+      <span class="logo-text">JBM Alojamiento Web</span>
     </div>
-    <div class="right-section">
-      <a href="#">Log Out</a>
+    <!--<div class="right-section">
+      <a href="/login">Log Out</a>
       <a href="#">Support Chat</a>
       <a href="tel:+17342224678">📞 +1 (51) 916483201</a>
       <a href="#">🛒 Cart</a>
+    </div>-->
+  <div class="header-bar">
+      <input type="text" placeholder="Buscar conteni" />
+      <button class="btn-search">
+        <span class="material-icons">search</span>
+      </button>
+      <button class="btn-acceder" (click)="openLoginModal()">Acceder</button>
+      <button class="btn-registrarme" (click)="onRegister()">Registrarme</button>
     </div>
   </div>
   
