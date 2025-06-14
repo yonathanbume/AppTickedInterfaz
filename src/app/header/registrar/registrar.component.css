@@ -1,23 +1,23 @@
 .register-form {
-  max-width: 500px;
-  margin: 10px auto;
-  padding: 30px;
+  margin: 10px 50px;
+  padding: 5px;
   background-color: #f0f4ff;
   border-radius: 12px;
   box-shadow: 0 8px 16px rgba(0,0,0,0.1);
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 10px;
   font-family: 'Segoe UI', sans-serif;
 }
 
 .register-form input {
-  padding: 12px;
+  padding: 8px;
   border: 1px solid #ccc;
   border-radius: 8px;
   font-size: 16px;
+  width: 90%;
   transition: border-color 0.3s ease;
-  width: 300px;
+  text-align: center;
 }
 
 .register-form input:focus {
@@ -38,6 +38,10 @@
 
 .register-form button:hover {
   background-color: #303f9f;
+}
+.title1{
+    text-align: center;
+    color:black;
 }
 .title{
     text-align: center;

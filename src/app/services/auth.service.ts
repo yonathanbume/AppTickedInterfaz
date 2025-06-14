@@ -6,15 +6,17 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class AuthService {
-   private apiUrl = 'http://localhost:5000/api/auth';
+   private apiUrl = 'https://localhost:7249/';
 
   constructor(private http: HttpClient) {}
 
-  register(user: User): Observable<any> {
-    return this.http.post(`${this.apiUrl}/register`, user);
+  register(formData: FormData): Observable<any> {
+    return this.http.post(`${this.apiUrl}User/Insert`, formData,{
+      headers:{'enctype': 'multipart/form-data'}
+    });
   }
-
+   
   login(user: User): Observable<any> {
-    return this.http.post(`${this.apiUrl}/login`, user);
+    return this.http.post<any>(`${this.apiUrl}/login`, user);
   }
 }
