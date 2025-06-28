@@ -7,7 +7,7 @@ import { AuthService } from '../../services/auth.service';
 import { RegistrarComponent } from '../registrar/registrar.component';
 @Component({
   selector: 'app-cabecera',
-  imports: [RouterModule, LoginComponent],
+  imports: [RouterModule],
   templateUrl: './cabecera.component.html',
   styleUrl: './cabecera.component.css'
 })
@@ -25,7 +25,6 @@ export class CabeceraComponent  implements OnInit{
    });
 
   }
-  
     onRegister() {
      /* this.authService.register(this.user).subscribe(
         res => console.log('Usuario registrado', res),

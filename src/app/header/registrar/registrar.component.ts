@@ -6,6 +6,8 @@ import { User } from '../../models/user';
 import { first } from 'rxjs';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { validateHorizontalPosition } from '@angular/cdk/overlay';
+import { MatDialogRef } from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
 @Component({
   selector: 'app-registrar',
   imports: [CommonModule, ReactiveFormsModule, FormsModule,MatFormFieldModule],
@@ -13,33 +15,17 @@ import { validateHorizontalPosition } from '@angular/cdk/overlay';
   styleUrl: './registrar.component.css'
 })
 export class RegistrarComponent {
- /* user: User = { email: '', password: '', firstName: '', surName: '' };
-  constructor(private authService: AuthService,) { }
+   private emailPattern: any = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-  onRegister() {
-    const formData = new FormData();
-    //representacion de DtoUser
-    formData.append('dto.firstName', this.user.firstName ?? '');
-    formData.append('dto.surName', this.user.surName ?? '');
-    formData.append('dto.email', this.user.email ?? '');
-    formData.append('dto.password', this.user.password);
-    console.log("los valores son los siguientes",formData.entries());
-    //utilizamos el for date 
-    this.authService.register(formData).subscribe({
-      next:res => console.log('Usuario registrado', res),
-      error: err => console.error('Error al registrar', err
-      )}
-
-    );
-  }
-*/
-//creamos  el contructor y le inyectamos dos clases 
 form:FormGroup;
-constructor( private formBuilder:FormBuilder, private authService:AuthService ){
+constructor( private formBuilder:FormBuilder, private authService:AuthService,
+  private dialogRef: MatDialogRef<RegistrarComponent>,private snackBar: MatSnackBar  ){
   this.form=this.formBuilder.group({
     firstName:['',Validators.required],
     surName:['',Validators.required],
-    email:['',Validators.required],
+   //email:['',Validators.required],
+    email:['',[Validators.required,Validators.email,Validators.minLength(5),Validators.pattern(this.emailPattern)]],
+
     password:['',Validators.required]
   });
 }
@@ -51,6 +37,12 @@ onRegister(){
     formData.append('dtoUser.email',this.form.controls['email'].value);
     formData.append('dtoUser.password',this.form.controls['password'].value);
     this.authService.register(formData).subscribe(rpt=>console.log(rpt));
+     this.snackBar.open('SE HA REGISTRADO DE FORMA CORRECTA', 'Cerrar', {
+      duration: 3000,
+      verticalPosition: 'top',
+      horizontalPosition: 'center',
+    });
+    this.dialogRef.close();
   }
 }
 }
