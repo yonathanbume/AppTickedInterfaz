@@ -16,7 +16,9 @@ export class AuthService {
     });
   }
    
-  login(user: User): Observable<any> {
-    return this.http.post<any>(`${this.apiUrl}/login`, user);
+  login(formData: FormData): Observable<any> {
+    return this.http.post<any>(`${this.apiUrl}User/Login`, formData,{
+           headers:{'enctype': 'multipart/form-data'}
+    });
   }
 }
