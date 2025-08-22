@@ -9,8 +9,8 @@
 
     <label>
       Servicio afectado:
-        <select [(ngModel)]="servicioSeleccionado">
-        <option *ngFor="let item of listaDtoService" [value]="item.idService">
+        <select [(ngModel)]="ticket.servicio" name="servicio" >
+        <option *ngFor="let item of listaDtoService" [ngValue]="item">
           {{ item.name }}
         </option>
     </select>
@@ -27,7 +27,7 @@
     <h3>Ticket de Reporte</h3>
     <p><strong>N°:</strong> {{ ticket.numero }}</p>
     <p><strong>Nombre:</strong> {{ ticket.nombre }}</p>
-    <p><strong>Servicio:</strong> {{ ticket.servicio }}</p>
+    <p><strong>Servicio:</strong> {{ticket.servicio?.name}}</p>
     <p><strong>Descripción:</strong> {{ ticket.descripcion }}</p>
     <p><strong>Fecha:</strong> {{ ticket.fecha }}</p>
   </div>

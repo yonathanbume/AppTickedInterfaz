@@ -14,7 +14,8 @@ export class ReporteFallaComponent {
   ticketGenerado = false;
    //declaration on array type List void
      listaDtoService:any[]=[];
-     servicioSeleccionado: string = '';
+     servicioSeleccionado: any;
+     //servicioSeleccionado: string = '';
    //creamos un constructor para realizar la Inyecion
    constructor( private servicioService: DataService){}
      ngOnInit(): void {
